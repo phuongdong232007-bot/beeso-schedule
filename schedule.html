@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch học · BEESO · Phạm Phương Đông</title>
+  <link rel="stylesheet" href="css/beeso-site.css" />
+  <link rel="stylesheet" href="css/schedule.css" />
+</head>
+<body class="page-schedule">
+  <div class="bg-deco" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="honeycomb"></span>
+    <span class="float-bee bee-1">🐝</span>
+    <span class="float-bee bee-2">🐝</span>
+    <span class="float-sun sun-1">🌻</span>
+  </div>
+
+  <div class="site-shell cal-page">
+    <nav class="top-nav" aria-label="Điều hướng chính">
+      <a class="nav-brand" href="homepage.html">🐝 BEESO <span>HOME</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="homepage.html">Trang chủ</a>
+        <a class="nav-link" href="about.html">Về tôi</a>
+        <a class="nav-link active" href="schedule.html">Lịch học</a>
+        <a class="nav-link" href="index.html">Budget</a>
+        <a class="nav-link" href="beetrip.html">BeeTrip</a>
+      </div>
+    </nav>
+
+    <header class="cal-hero">
+      <p class="page-kicker">Thời khóa biểu tuần</p>
+      <h1>BEESO <span>SCHEDULE</span></h1>
+      <p>
+        Thứ 2 – Chủ nhật · khung 01:00 – 24:00. Bấm vào môn để chỉnh sửa khi lịch đổi;
+        bấm vùng trống để thêm hoạt động riêng.
+      </p>
+      <p class="cal-stats" id="scheduleStats">10 học phần · 22 tín chỉ</p>
+    </header>
+
+    <div class="cal-layout">
+      <div class="cal-board" aria-label="Lịch học theo tuần">
+        <div class="cal-header" id="calHeader"></div>
+        <div class="cal-scroll">
+          <div class="cal-grid">
+            <div class="cal-hours" id="calHours" aria-hidden="true"></div>
+            <div class="cal-body" id="calBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cal-side" aria-label="Bảng phụ lịch">
+        <section class="side-block">
+          <h2>Giờ trống</h2>
+          <p class="side-lead">Khung chưa có lịch. Bấm để điền form thêm / sửa.</p>
+          <ul class="free-slots" id="freeSlotsList"></ul>
+        </section>
+
+        <section class="side-block" id="addEventSection">
+          <h2 id="formTitle">Tự thêm lịch</h2>
+          <p class="side-lead">Đặt tên, chọn thứ và giờ. Bấm ô trên lịch cũng mở form chỉnh sửa.</p>
+          <form class="add-form" id="addEventForm">
+            <input type="hidden" id="eventId" value="" />
+
+            <label id="kindWrap">
+              Loại
+              <select id="eventKind" name="kind">
+                <option value="activity">Hoạt động khác</option>
+                <option value="course">Môn học</option>
+              </select>
+            </label>
+
+            <label>
+              Tên
+              <input type="text" id="eventName" name="name" placeholder="VD: Viết 3 / Học nhóm" required maxlength="80" />
+            </label>
+
+            <div id="courseFields" hidden>
+              <label>
+                Mã học phần
+                <input type="text" id="eventCode" name="code" placeholder="VD: 4214760" maxlength="20" />
+              </label>
+              <label>
+                Số tín chỉ
+                <input type="number" id="eventCredits" name="credits" min="0" max="10" step="1" placeholder="2" />
+              </label>
+              <label>
+                Giáo viên
+                <input type="text" id="eventTeacher" name="teacher" placeholder="Họ tên GV" maxlength="60" />
+              </label>
+            </div>
+
+            <label>
+              Thứ
+              <select id="eventDay" name="day"></select>
+            </label>
+
+            <div class="form-row">
+              <label>
+                Giờ bắt đầu
+                <input type="time" id="eventStart" name="start" value="12:20" min="01:00" max="23:59" required />
+              </label>
+              <label>
+                Giờ kết thúc
+                <input type="time" id="eventEnd" name="end" value="13:00" min="01:00" max="23:59" required />
+              </label>
+            </div>
+
+            <label>
+              Phòng / địa điểm
+              <input type="text" id="eventPlace" name="place" placeholder="VD: B302 / Online" maxlength="40" />
+            </label>
+
+            <label>
+              Ghi chú
+              <input type="text" id="eventNote" name="note" placeholder="Ghi nhanh..." maxlength="100" />
+            </label>
+
+            <label>
+              Màu
+              <select id="eventColor" name="color">
+                <option value="custom">Tím vàng</option>
+                <option value="sun">Vàng</option>
+                <option value="lavender">Tím</option>
+                <option value="honey">Mật ong</option>
+                <option value="bloom">Hồng tím</option>
+                <option value="petal">Hồng</option>
+                <option value="mint">Xanh mint</option>
+                <option value="sky">Xanh trời</option>
+              </select>
+            </label>
+
+            <button type="submit" class="btn btn-primary form-submit" id="formSubmit">Thêm vào lịch</button>
+            <button type="button" class="btn btn-secondary form-submit" id="formCancel" hidden>Hủy chỉnh sửa</button>
+            <button type="button" class="btn btn-ghost form-submit danger-btn" id="deleteCurrent">Xóa mục đang sửa</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+          <button type="button" class="btn btn-ghost reset-btn" id="resetDefaults">Khôi phục lịch mặc định</button>
+        </section>
+
+        <section class="side-block">
+          <h2>Hoạt động đã thêm</h2>
+          <ul class="course-legend" id="customList"></ul>
+        </section>
+
+        <section class="side-block">
+          <h2>Môn trong tuần</h2>
+          <ul class="course-legend" id="courseLegend"></ul>
+          <p class="cal-tip">
+            Bấm môn trên lịch hoặc danh sách để sửa thứ / giờ / phòng khi bị đổi lịch.
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="cta-row" style="margin-top: 1.4rem; justify-content: center;">
+      <a class="btn btn-secondary" href="homepage.html">← Về homepage</a>
+      <a class="btn btn-primary" href="about.html">Xem giới thiệu bản thân</a>
+    </div>
+
+    <footer class="site-footer">
+      Phạm Phương Đông · 25CNHTT01 · Lịch học BEESO
+    </footer>
+  </div>
+
+  <script src="js/beeso-site.js"></script>
+  <script src="js/schedule.js"></script>
+</body>
+</html>
